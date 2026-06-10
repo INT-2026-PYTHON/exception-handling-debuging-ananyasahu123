@@ -124,3 +124,28 @@ Explanation:
 =================================================
 
 """
+import os
+
+seen_letters = set()
+double_letters = set()
+
+try:
+    with open('sowpods.txt', 'r') as f_in:
+        user_words = [line.strip().lower() for line in f_in if line.strip()]
+except FileNotFoundError:
+    print("Error: 'sowpods.txt' not found. Please ensure the file exists.")
+    user_words = []
+
+print("Processing words from 'sowpods.txt'...")
+for word in user_words:
+    for i, char in enumerate(word):
+        if 'a' <= char <= 'z':
+            seen_letters.add(char)
+        if i < len(word) - 1 and word[i] == word[i+1] and 'a' <= char <= 'z':
+            double_letters.add(char)
+
+result_letters = seen_letters - double_letters
+sorted_result = sorted(list(result_letters))
+
+print("Letters that never appear back-to-back:")
+print(sorted_result)

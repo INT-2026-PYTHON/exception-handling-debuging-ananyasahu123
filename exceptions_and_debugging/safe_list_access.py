@@ -77,3 +77,47 @@ Output Example 3:
 =================================================
 
 """
+sowpods_words = set()
+try:
+    with open('sowpods.txt', 'r') as f_in:
+        for line in f_in:
+            word = line.strip().lower()
+            if word:
+                sowpods_words.add(word)
+except FileNotFoundError:
+    print("Error: 'sowpods.txt' not found.")
+    sowpods_words = set()
+
+sonnet_words = set()
+try:
+    with open('sonnet_words.txt', 'r') as f_in:
+        for line in f_in:
+            word = line.strip().lower()
+            if word:
+                sonnet_words.add(word)
+except FileNotFoundError:
+    print("Error: 'sonnet_words.txt' not found.")
+    sonnet_words = set()
+    words_in_sonnet_not_in_sowpods = sorted(list(sonnet_words - sowpods_words))
+
+print("\nWords in sonnet but not in sowpods:")
+print(words_in_sonnet_not_in_sowpods)
+print(f"Total: {len(words_in_sonnet_not_in_sowpods)}")
+required_vowels = {'a', 'e', 'i', 'o', 'u'}
+vowel_containing_words = []
+
+try:
+    with open('sowpods.txt', 'r') as f_in:
+        for line in f_in:
+            word = line.strip().lower()
+            if word:
+                word_vowels = {char for char in word if char in required_vowels}
+                if required_vowels.issubset(word_vowels):
+                    vowel_containing_words.append(word)
+except FileNotFoundError:
+    print("Error: 'sowpods.txt' not found. Please ensure the file exists.")
+
+print("Words containing all five vowels:")
+for word in vowel_containing_words:
+    print(word)
+print(f"Total words with all five vowels: {len(vowel_containing_words)}")

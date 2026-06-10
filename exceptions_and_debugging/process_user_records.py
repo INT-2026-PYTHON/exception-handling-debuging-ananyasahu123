@@ -137,3 +137,28 @@ Explanation:
 =================================================
 
 """
+def is_palindrome(word):
+    return word == word[::-1]
+
+max_length = 0
+longest_palindromes = []
+
+try:
+    with open('sowpods.txt', 'r') as f_in:
+        for line in f_in:
+            word = line.strip().lower()
+            if word and is_palindrome(word):
+                if len(word) > max_length:
+                    max_length = len(word)
+                    longest_palindromes = [word]
+                elif len(word) == max_length:
+                    longest_palindromes.append(word)
+except FileNotFoundError:
+    print("Error: 'sowpods.txt' not found. Please ensure the file exists.")
+
+if longest_palindromes:
+    print(f"Longest palindrome length: {max_length}")
+    for palindrome in longest_palindromes:
+        print(palindrome)
+else:
+    print("No palindromes found in the file.")

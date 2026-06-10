@@ -63,3 +63,20 @@ Calculation finished
 =================================================
 
 """
+def is_palindrome(word):
+    return word == word[::-1]
+
+palindromes_found = []
+
+try:
+    with open('sowpods.txt', 'r') as f_in:
+        for line in f_in:
+            word = line.strip().lower()
+            if word and is_palindrome(word):
+                palindromes_found.append(word)
+except FileNotFoundError:
+    print("Error: 'sowpods.txt' not found. Please ensure the file exists.")
+
+for palindrome in palindromes_found:
+    print(palindrome)
+print(f"Total palindromes: {len(palindromes_found)}")
